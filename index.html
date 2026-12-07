@@ -167,6 +167,17 @@ canvas{display:block}
 .prize b{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text);margin-bottom:.55rem}
 .prize p{font-size:.72rem;line-height:1.6;color:var(--muted)}
 .prizes-note{margin-top:.9rem;font-size:.62rem;letter-spacing:.08em;color:var(--muted)}
+.public-missions{margin:0 0 3rem;padding:1.5rem;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+.public-missions h3{margin-bottom:.4rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.public-missions>p{margin-bottom:1.2rem;color:var(--muted);font-size:.72rem;line-height:1.6}
+.public-catalogs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.public-catalog h4{margin-bottom:.65rem;color:var(--gold-2);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase}
+.public-catalog-list{display:grid;gap:.65rem}
+.public-card{padding:.85rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035)}
+.public-card b{display:block;margin-bottom:.3rem;font-size:.78rem}
+.public-card small{display:block;margin-bottom:.45rem;color:var(--muted);font-size:.67rem}
+.public-card a{color:var(--gold-2);font-size:.68rem;overflow-wrap:anywhere}
+.public-status{min-height:1.1rem;margin-top:.7rem;color:var(--muted);font-size:.68rem}
 
 /* filas */
 .rows{display:flex;flex-direction:column;gap:.95rem}
@@ -258,6 +269,34 @@ footer{text-align:center;padding:2.5rem 1rem 3rem;color:var(--muted);font-size:.
 
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 
+.admin-shell{position:relative;z-index:10;width:min(980px,calc(100% - 2rem));margin:3rem auto;padding:clamp(1.2rem,4vw,2.4rem);border:1px solid rgba(232,199,158,.28);border-radius:24px;background:rgba(10,18,32,.96);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.admin-shell[hidden],.admin-app[hidden],.admin-login[hidden]{display:none}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.admin-head h2{font-family:'Great Vibes',cursive;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:400}
+.admin-head p,.admin-help{color:var(--muted);font-size:.78rem;line-height:1.6}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.admin-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.admin-field.wide{grid-column:1/-1}
+.admin-field label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.admin-field input{width:100%;padding:.75rem .85rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;font:inherit}
+.admin-field input:focus{outline:none;border-color:var(--gold)}
+.admin-field input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--gold)}
+.admin-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.admin-status{min-height:1.4rem;margin:.5rem 0;color:var(--gold-2);font-size:.78rem}
+.admin-status.error{color:#ff9b9b}
+.admin-section-title{margin:2rem 0 .4rem;font-size:1.1rem}
+.admin-list{display:grid;gap:.75rem;margin-top:1rem}
+.admin-card{padding:1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.admin-card h4{margin-bottom:.4rem}
+.admin-card a{color:var(--gold-2);font-size:.75rem;overflow-wrap:anywhere}
+.admin-card .admin-card-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.admin-card .btn{padding:.55rem .9rem}
+.admin-login{max-width:440px}
+.admin-login .admin-field{margin:.8rem 0}
+.topbar-actions{display:flex;gap:.6rem;align-items:center}
+.pill.admin-toggle{padding:.75rem 1rem}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}.admin-field.wide{grid-column:auto}.topbar-actions{gap:.35rem}.pill.admin-toggle{padding:.65rem .75rem;font-size:.55rem}.public-missions{padding:1rem}.public-catalogs{grid-template-columns:1fr}}
+
 @media (max-width:600px){
   .podium{gap:.4rem}
   .champ .dia{--s:50px}.champ.p1 .dia{--s:66px}
@@ -281,7 +320,11 @@ footer{text-align:center;padding:2.5rem 1rem 3rem;color:var(--muted);font-size:.
       <svg viewBox="0 0 22 26" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"><path d="M11 1.5l3.2 5H12.6l4.2 5.5h-2l4.7 6.5H2.5L7.2 12h-2l4.2-5.5H7.8z"/><path d="M9.6 18.5v4.5h2.8v-4.5"/></svg>
       <span><b>Christmas</b><small>OF THE ELF</small></span>
     </a>
-    <a class="pill" href="#ranking-top">View ranking</a>
+    <div class="topbar-actions">
+      <a class="pill" href="#public-missions">Missions / stores</a>
+      <a class="pill admin-toggle" href="#mission-admin" id="mission-admin-toggle">Manage</a>
+      <a class="pill" href="#ranking-top">View ranking</a>
+    </div>
   </header>
 
   <div class="layer" data-speed=".85" data-depth="6"><div class="intro-sky"><div class="sky"><canvas id="stars"></canvas></div></div></div>
@@ -318,11 +361,72 @@ footer{text-align:center;padding:2.5rem 1rem 3rem;color:var(--muted);font-size:.
       </div>
       <p class="prizes-note">Specific prize details will be announced at the end of the event.</p>
     </section>
+    <section class="public-missions reveal" id="public-missions" aria-labelledby="public-missions-title">
+      <h3 id="public-missions-title">Missions &amp; stores</h3>
+      <p>Explore active Second Life stores and view the current proximity mission rewards.</p>
+      <div class="public-catalogs">
+        <div class="public-catalog">
+          <h4>Stores and parcels</h4>
+          <div class="public-catalog-list" id="public-shop-list"></div>
+        </div>
+        <div class="public-catalog">
+          <h4>Proximity missions</h4>
+          <div class="public-catalog-list" id="public-mission-list"></div>
+        </div>
+      </div>
+      <p class="public-status" id="public-catalog-status" role="status">Loading mission catalog…</p>
+    </section>
     <div class="finder"><input id="find" type="search" placeholder="Are you a helper? Search for your SL name" autocomplete="off" aria-label="Search player"><div class="find-results" id="find-results" hidden></div></div>
     <div class="rows" id="rows" aria-live="polite"></div>
     <div class="more"><div class="more-info" id="more-info"></div><div class="more-btns"><button class="btn solid" id="more-btn" type="button" hidden>View more</button><button class="btn ghost" id="tail-btn" type="button" hidden>View last</button></div></div>
   </div>
 </main>
+<section class="admin-shell" id="mission-admin" hidden aria-labelledby="admin-title">
+  <div class="admin-head">
+    <div>
+      <div class="eyebrow">Owner tools</div>
+      <h2 id="admin-title">Missions &amp; stores</h2>
+      <p>Manage Second Life parcel locations, XP caps, and proximity challenge rules.</p>
+    </div>
+    <button class="btn ghost" type="button" id="admin-close">Close</button>
+  </div>
+  <p class="admin-status" id="admin-status" role="status"></p>
+  <div class="admin-login" id="admin-login">
+    <p class="admin-help">Sign in with the Supabase Auth account authorized for this panel.</p>
+    <form id="admin-login-form">
+      <div class="admin-field"><label for="admin-email">Email</label><input id="admin-email" type="email" autocomplete="username" required></div>
+      <div class="admin-field"><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" required></div>
+      <div class="admin-actions"><button class="btn solid" type="submit">Sign in</button></div>
+    </form>
+  </div>
+  <div class="admin-app" id="admin-app" hidden>
+    <div class="admin-actions"><button class="btn ghost" type="button" id="admin-signout">Sign out</button></div>
+    <h3 class="admin-section-title">Stores and parcels</h3>
+    <p class="admin-help">Parcel coordinates must point inside the configured shop parcel. The generated Second Life map link is shown on each store.</p>
+    <form id="shop-form">
+      <div class="admin-grid">
+        <div class="admin-field"><label for="shop-id">Stable shop ID</label><input id="shop-id" required pattern="[a-z0-9_-]+" autocomplete="off"></div>
+        <div class="admin-field"><label for="shop-name">Display name</label><input id="shop-name" required maxlength="80"></div>
+        <div class="admin-field"><label for="shop-cap">Daily XP cap</label><input id="shop-cap" type="number" min="0.01" max="100" step="0.01" value="30" required></div>
+        <div class="admin-field"><label for="shop-cooldown">Cooldown (hours)</label><input id="shop-cooldown" type="number" min="0.25" max="720" step="0.25" value="24" required></div>
+        <div class="admin-field wide"><label for="shop-region">Second Life region</label><input id="shop-region" required maxlength="128" placeholder="Region name exactly as shown in the viewer"></div>
+        <div class="admin-field"><label for="shop-x">Parcel X</label><input id="shop-x" type="number" min="0" max="4095.9999" step="0.0001" required></div>
+        <div class="admin-field"><label for="shop-y">Parcel Y</label><input id="shop-y" type="number" min="0" max="4095.9999" step="0.0001" required></div>
+        <div class="admin-field"><label for="shop-z">Parcel Z</label><input id="shop-z" type="number" min="0" max="9999.9999" step="0.0001" required></div>
+        <div class="admin-field"><label for="shop-order">Display order</label><input id="shop-order" type="number" min="0" step="1" value="0" required></div>
+        <div class="admin-field"><label><input id="shop-active" type="checkbox" checked> Active</label></div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn solid" type="submit">Save store</button>
+        <button class="btn ghost" type="button" id="shop-new">New store</button>
+      </div>
+    </form>
+    <div class="admin-list" id="shop-list"></div>
+    <h3 class="admin-section-title">Proximity missions</h3>
+    <p class="admin-help">The game keeps the same 5/7/10 mission slots; thresholds, rewards, cooldowns, labels, and availability are managed here.</p>
+    <div class="admin-list" id="mission-list"></div>
+  </div>
+</section>
 <aside class="mebar" id="mebar" aria-live="polite"></aside>
 
 <footer>RSStore Elf Event Ranking 2026</footer>
@@ -580,7 +684,7 @@ else Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))])
 
 /* ════════════════════════════════════════════════════════════
    LEADERBOARD · base de datos
-   Rellena SUPABASE_URL y SUPABASE_KEY cuando tengas el proyecto.
+   Supabase usa la clave publishable; los cambios administrativos exigen Auth.
    El ranking solo muestra jugadores REGISTRADOS en Supabase; el registro lo crea
    el script del juego en SL (ver elf-ranking.lsl y la Edge Function "elf").
    Esquema (tabla + vista con posición): ver supabase_schema.sql
@@ -591,8 +695,8 @@ else Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))])
      2) lo último que eligió en el buscador ("Soy yo"), guardado en el navegador
    ════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  SUPABASE_URL: 'https://rynxuuivylvgbcehvwud.supabase.co',          // ej. 'https://xxxxxxxx.supabase.co'
-  SUPABASE_KEY: 'sb_publishable_Y3p2Zp7jKpraA_bfB-38xA_ksH667P_',          // clave pública (anon / publishable), nunca la service_role
+  SUPABASE_URL: 'https://rynxuuivylvgbcehvwud.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_Y3p2Zp7jKpraA_bfB-38xA_ksH667P_', // publishable; nunca usar service_role
   VIEW: 'elf_leaderboard',   // vista con la columna "position"
   FIRST_PAGE: 10,            // filas que se ven al entrar
   PAGE: 20,                  // filas por cada "Ver más"
@@ -857,6 +961,273 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 rowsEl.innerHTML = Array.from({ length: 6 }, () => '<div class="row skeleton in"></div>').join('');
 loadRanking();
 if (CONFIGURED) setInterval(() => { if (!document.hidden) loadRanking(); }, CONFIG.REFRESH_MS);
+
+/* ── administración de tiendas y misiones (Supabase Auth + RLS) ── */
+const adminPanel = document.getElementById('mission-admin');
+const adminLogin = document.getElementById('admin-login');
+const adminApp = document.getElementById('admin-app');
+const adminState = { accessToken: null, shops: [], missions: [] };
+const adminMessage = (message, isError = false) => {
+  const node = document.getElementById('admin-status');
+  node.textContent = message;
+  node.classList.toggle('error', isError);
+};
+
+async function adminRequest(path, options = {}) {
+  if (!adminState.accessToken) throw new Error('Sign in before using the admin panel.');
+  const headers = {
+    apikey: CONFIG.SUPABASE_KEY,
+    Authorization: `Bearer ${adminState.accessToken}`,
+    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(options.headers || {})
+  };
+  const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, { ...options, headers });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!response.ok) {
+    throw new Error(data?.message || data?.msg || data?.error_description || `Supabase request failed (${response.status}).`);
+  }
+  return data;
+}
+
+function secondLifeMapURL(shop) {
+  const point = [shop.parcel_x, shop.parcel_y, shop.parcel_z].map(v => Math.floor(Number(v)));
+  return `https://maps.secondlife.com/secondlife/${encodeURIComponent(shop.region_name)}/${point.join('/')}`;
+}
+
+async function loadPublicMissionInfo() {
+  const status = document.getElementById('public-catalog-status');
+  const shopList = document.getElementById('public-shop-list');
+  const missionList = document.getElementById('public-mission-list');
+  if (!CONFIGURED) {
+    status.textContent = 'The mission catalog is unavailable because Supabase is not configured.';
+    return;
+  }
+  try {
+    const requestCatalog = async name => {
+      const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${name}`, {
+        method: 'POST',
+        headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+        body: '{}'
+      });
+      if (!response.ok) throw new Error(`Supabase catalog request failed (${response.status}).`);
+      return response.json();
+    };
+    const [shops, missions] = await Promise.all([
+      requestCatalog('elfo_public_shop_catalog'),
+      requestCatalog('elfo_public_mission_catalog')
+    ]);
+    shopList.innerHTML = shops.length ? shops.map(shop => {
+      const url = secondLifeMapURL(shop);
+      return `<article class="public-card">
+        <b>${esc(shop.display_name)}</b>
+        <small>${esc(shop.region_name)} · Up to ${Number(shop.daily_cap)} XP · ${Number(shop.cooldown_seconds) / 3600} h cooldown</small>
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open parcel in Second Life map</a>
+      </article>`;
+    }).join('') : '<p class="admin-help">No active stores configured.</p>';
+    missionList.innerHTML = missions.length ? missions.map(mission => `<article class="public-card">
+      <b>${esc(mission.display_name)}</b>
+      <small>${Number(mission.min_nearby)} nearby avatars · ${Number(mission.reward_exp)} XP · ${Number(mission.cooldown_seconds) / 3600} h cooldown</small>
+    </article>`).join('') : '<p class="admin-help">No active proximity missions configured.</p>';
+    status.textContent = 'Catalog updated from Supabase.';
+  } catch (error) {
+    console.error(error);
+    status.textContent = `Could not load the mission catalog: ${error.message}`;
+  }
+}
+
+async function loadAdminData() {
+  adminState.shops = await adminRequest('elfo_mission_shops?select=shop_id,display_name,default_daily_cap,cooldown_seconds,region_name,parcel_x,parcel_y,parcel_z,is_active,sort_order&order=sort_order.asc,display_name.asc');
+  adminState.missions = await adminRequest('elfo_mission_definitions?select=mission_id,display_name,min_nearby,reward_exp,cooldown_seconds,is_active,sort_order&order=sort_order.asc');
+  renderAdminShops();
+  renderAdminMissions();
+}
+
+function renderAdminShops() {
+  const list = document.getElementById('shop-list');
+  list.innerHTML = adminState.shops.map(shop => {
+    const hasParcel = shop.region_name && shop.parcel_x != null && shop.parcel_y != null && shop.parcel_z != null;
+    const url = hasParcel ? secondLifeMapURL(shop) : '';
+    return `<article class="admin-card">
+      <h4>${esc(shop.display_name)} <small>(${esc(shop.shop_id)})</small></h4>
+      <p class="admin-help">${Number(shop.default_daily_cap)} XP cap · ${Number(shop.cooldown_seconds) / 3600} h cooldown · ${shop.is_active ? 'Active' : 'Inactive'}</p>
+      ${hasParcel ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>` : '<p class="admin-help">Parcel details are not configured.</p>'}
+      <div class="admin-card-actions">
+        <button class="btn ghost" type="button" data-edit-shop="${esc(shop.shop_id)}">Edit</button>
+        <button class="btn ghost" type="button" data-delete-shop="${esc(shop.shop_id)}">Delete</button>
+      </div>
+    </article>`;
+  }).join('') || '<p class="admin-help">No stores configured yet.</p>';
+}
+
+function renderAdminMissions() {
+  const list = document.getElementById('mission-list');
+  list.innerHTML = adminState.missions.map(mission => `<form class="admin-card mission-form" data-mission-id="${esc(mission.mission_id)}">
+    <h4>${esc(mission.display_name)} <small>(${esc(mission.mission_id)})</small></h4>
+    <div class="admin-grid">
+      <div class="admin-field"><label>Name</label><input name="display_name" maxlength="80" required value="${esc(mission.display_name)}"></div>
+      <div class="admin-field"><label>Minimum nearby avatars</label><input name="min_nearby" type="number" min="1" max="16" step="1" required value="${Number(mission.min_nearby)}"></div>
+      <div class="admin-field"><label>Reward XP</label><input name="reward_exp" type="number" min="1" max="100" step="1" required value="${Number(mission.reward_exp)}"></div>
+      <div class="admin-field"><label>Cooldown (hours)</label><input name="cooldown_hours" type="number" min="0.25" max="720" step="0.25" required value="${Number(mission.cooldown_seconds) / 3600}"></div>
+      <div class="admin-field"><label><input name="is_active" type="checkbox" ${mission.is_active ? 'checked' : ''}> Active</label></div>
+    </div>
+    <div class="admin-actions"><button class="btn solid" type="submit">Save mission</button></div>
+  </form>`).join('') || '<p class="admin-help">Run the Supabase setup SQL to initialize mission rules.</p>';
+}
+
+function resetShopForm() {
+  const form = document.getElementById('shop-form');
+  form.reset();
+  const id = document.getElementById('shop-id');
+  id.readOnly = false;
+  delete id.dataset.original;
+  document.getElementById('shop-cap').value = '30';
+  document.getElementById('shop-cooldown').value = '24';
+  document.getElementById('shop-order').value = '0';
+  document.getElementById('shop-active').checked = true;
+}
+
+document.getElementById('mission-admin-toggle').addEventListener('click', event => {
+  event.preventDefault();
+  adminPanel.hidden = !adminPanel.hidden;
+  if (!adminPanel.hidden) adminPanel.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+});
+loadPublicMissionInfo();
+if (CONFIGURED) setInterval(() => { if (!document.hidden) loadPublicMissionInfo(); }, 300000);
+document.getElementById('admin-close').addEventListener('click', () => { adminPanel.hidden = true; });
+document.getElementById('admin-login-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  adminMessage('Signing in…');
+  try {
+    const response = await fetch(`${CONFIG.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const session = await response.json();
+    if (!response.ok) throw new Error(session.msg || session.message || 'Sign-in failed.');
+    adminState.accessToken = session.access_token;
+    const allowed = await adminRequest('rpc/elfo_is_mission_admin', { method: 'POST', body: '{}' });
+    if (allowed !== true) throw new Error('This Supabase account is not authorized to manage missions.');
+    adminLogin.hidden = true;
+    adminApp.hidden = false;
+    document.getElementById('admin-password').value = '';
+    await loadAdminData();
+    adminMessage('Signed in. Changes are saved directly to Supabase.');
+  } catch (error) {
+    adminState.accessToken = null;
+    adminMessage(error.message, true);
+  }
+});
+document.getElementById('admin-signout').addEventListener('click', async () => {
+  try {
+    if (adminState.accessToken) {
+      await fetch(`${CONFIG.SUPABASE_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${adminState.accessToken}` }
+      });
+    }
+  } catch (error) {
+    adminMessage(error.message, true);
+  } finally {
+    adminState.accessToken = null;
+    adminApp.hidden = true;
+    adminLogin.hidden = false;
+    adminMessage('Signed out.');
+  }
+});
+document.getElementById('shop-new').addEventListener('click', resetShopForm);
+document.getElementById('shop-list').addEventListener('click', async event => {
+  const edit = event.target.closest('[data-edit-shop]');
+  const remove = event.target.closest('[data-delete-shop]');
+  if (edit) {
+    const shop = adminState.shops.find(row => row.shop_id === edit.dataset.editShop);
+    if (!shop) return;
+    document.getElementById('shop-id').value = shop.shop_id;
+    document.getElementById('shop-id').readOnly = true;
+    document.getElementById('shop-id').dataset.original = shop.shop_id;
+    document.getElementById('shop-name').value = shop.display_name;
+    document.getElementById('shop-cap').value = shop.default_daily_cap;
+    document.getElementById('shop-cooldown').value = Number(shop.cooldown_seconds) / 3600;
+    document.getElementById('shop-region').value = shop.region_name;
+    document.getElementById('shop-x').value = shop.parcel_x;
+    document.getElementById('shop-y').value = shop.parcel_y;
+    document.getElementById('shop-z').value = shop.parcel_z;
+    document.getElementById('shop-order').value = shop.sort_order;
+    document.getElementById('shop-active').checked = shop.is_active;
+    document.getElementById('shop-form').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+    return;
+  }
+  if (remove && confirm(`Delete ${remove.dataset.deleteShop}? Existing player history may prevent deletion.`)) {
+    try {
+      await adminRequest(`elfo_mission_shops?shop_id=eq.${encodeURIComponent(remove.dataset.deleteShop)}`, { method: 'DELETE' });
+      await loadAdminData();
+      adminMessage('Store deleted.');
+    } catch (error) { adminMessage(error.message, true); }
+  }
+});
+document.getElementById('shop-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const idInput = document.getElementById('shop-id');
+  const originalId = idInput.dataset.original;
+  const shop = {
+    shop_id: idInput.value.trim(),
+    display_name: document.getElementById('shop-name').value.trim(),
+    default_daily_cap: Number(document.getElementById('shop-cap').value),
+    cooldown_seconds: Math.round(Number(document.getElementById('shop-cooldown').value) * 3600),
+    region_name: document.getElementById('shop-region').value.trim(),
+    parcel_x: Number(document.getElementById('shop-x').value),
+    parcel_y: Number(document.getElementById('shop-y').value),
+    parcel_z: Number(document.getElementById('shop-z').value),
+    sort_order: Number(document.getElementById('shop-order').value),
+    is_active: document.getElementById('shop-active').checked
+  };
+  if (!/^[a-z0-9_-]+$/.test(shop.shop_id)) { adminMessage('Use a stable ID with lowercase letters, numbers, _ or -.', true); return; }
+  if (!shop.display_name || !shop.region_name || ![shop.default_daily_cap, shop.cooldown_seconds, shop.parcel_x, shop.parcel_y, shop.parcel_z, shop.sort_order].every(Number.isFinite)) {
+    adminMessage('Complete every store field with a valid value.', true); return;
+  }
+  try {
+    if (originalId) {
+      const { shop_id: ignored, ...changes } = shop;
+      await adminRequest(`elfo_mission_shops?shop_id=eq.${encodeURIComponent(originalId)}`, {
+        method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(changes)
+      });
+    } else {
+      await adminRequest('elfo_mission_shops', {
+        method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(shop)
+      });
+    }
+    resetShopForm();
+    await loadAdminData();
+    adminMessage('Store saved. The Elfo will refresh its Linkset Data cache within five minutes.');
+  } catch (error) { adminMessage(error.message, true); }
+});
+document.getElementById('mission-list').addEventListener('submit', async event => {
+  const form = event.target.closest('.mission-form');
+  if (!form) return;
+  event.preventDefault();
+  const data = new FormData(form);
+  const mission = {
+    display_name: String(data.get('display_name') || '').trim(),
+    min_nearby: Number(data.get('min_nearby')),
+    reward_exp: Number(data.get('reward_exp')),
+    cooldown_seconds: Math.round(Number(data.get('cooldown_hours')) * 3600),
+    is_active: data.get('is_active') === 'on'
+  };
+  if (!mission.display_name || ![mission.min_nearby, mission.reward_exp, mission.cooldown_seconds].every(Number.isFinite)) {
+    adminMessage('Complete the mission fields with valid values.', true); return;
+  }
+  try {
+    await adminRequest(`elfo_mission_definitions?mission_id=eq.${encodeURIComponent(form.dataset.missionId)}`, {
+      method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(mission)
+    });
+    await loadAdminData();
+    adminMessage('Mission saved. New values apply after the Elfo refreshes mission status.');
+  } catch (error) { adminMessage(error.message, true); }
+});
 </script>
 </body>
 </html>
