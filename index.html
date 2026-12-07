@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Elf Ranking</title>
+<meta name="description" content="Christmas hall of fame: discover the Elf's best helpers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro', 'reduce');
+</script>
+<style>
+:root{
+  --ink:#03060a;
+  --night:#0a1322;
+  --night-2:#122036;
+  --gold:#e8c79e;
+  --gold-2:#f6e1c2;
+  --silver:#cfd7e2;
+  --bronze:#c58b5a;
+  --text:#f5f7fa;
+  --muted:#8d9bb0;
+  --line:rgba(255,255,255,.10);
+  --moon:clamp(150px, 25vh, 330px);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--ink);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+canvas{display:block}
+
+/* ═════════════ HERO ═════════════ */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#05080e}
+.layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.layer > div{position:absolute;inset:0}
+
+.sky{inset:-12% -4% -30% -4% !important;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 62%, rgba(96,124,160,.55), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, #1d3049 0%, transparent 70%),
+    linear-gradient(180deg,#101a2b 0%,#16233a 35%,#1f3048 65%,#2a3d56 100%);}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.cloud{position:absolute;height:auto}
+#cloud-tr{top:-9vh;right:-9vw;width:max(46vw,420px)}
+#cloud-l{left:-12vw;top:calc(58vh - var(--moon)*.42);width:max(52vw,460px)}
+.drift{animation:drift 22s ease-in-out infinite}
+.drift-2{animation:drift 28s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.6vw)}}
+
+.hero-copy{position:absolute;left:0;right:0;top:calc(58vh - var(--moon)*.5 - 15.5vh);text-align:center;padding:0 1rem}
+.kicker{font-size:clamp(.62rem,1.05vw,.78rem);letter-spacing:.42em;text-transform:uppercase;color:#c9d2de;font-weight:400;margin-top:.7rem;margin-bottom:.2rem}
+.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.2rem,8.2vw,7rem);line-height:1.05;letter-spacing:.08em;margin-bottom:.35rem;color:#fff;
+  text-shadow:0 0 28px rgba(255,255,255,.18),0 6px 30px rgba(0,0,0,.55)}
+.event-description{max-width:min(620px,85vw);margin:1.1rem auto 0;color:#c9d2de;font-size:clamp(.72rem,1.15vw,.92rem);font-weight:400;line-height:1.6;letter-spacing:.08em;text-wrap:balance}
+
+.moon{position:absolute;left:50%;top:58vh;width:var(--moon);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  box-shadow:0 0 50px 10px rgba(255,226,190,.28),0 0 140px 50px rgba(255,214,170,.14),0 0 260px 120px rgba(160,180,220,.08);
+  animation:moonGlow 7s ease-in-out infinite}
+.moon canvas{width:100%;height:100%;border-radius:50%}
+@keyframes moonGlow{50%{box-shadow:0 0 60px 14px rgba(255,226,190,.36),0 0 170px 60px rgba(255,214,170,.18),0 0 280px 130px rgba(160,180,220,.1)}}
+
+.sleigh{position:absolute;width:calc(var(--moon)*1.55);left:calc(50% - var(--moon)*.98);top:calc(58vh - var(--moon)*.24);color:#04060a}
+.sleigh-bob{animation:bob 6.5s ease-in-out infinite}
+.sleigh svg{width:100%;height:auto;overflow:visible}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(-1.2deg)}50%{transform:translate(1.4vw,-1.2vh) rotate(1.4deg)}}
+.leg{transform-box:fill-box;transform-origin:20% 0;animation:gallop .55s ease-in-out infinite alternate}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes gallop{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+
+#mountains{position:absolute;left:0;bottom:12vh;width:100%;height:32vh}
+#trees-back{position:absolute;left:0;bottom:0;width:100%;height:31vh}
+#trees-front{position:absolute;left:0;bottom:0;width:100%;height:36vh}
+.hint{position:absolute;left:0;right:0;top:calc(24vh - 9vh);text-align:center;font-size:.62rem;letter-spacing:.55em;text-transform:uppercase;color:#7f8ca0;pointer-events:auto;text-decoration:none}
+.hint i{display:block;width:1px;height:26px;margin:.7rem auto 0;background:linear-gradient(#7f8ca0,transparent);animation:hintLine 2.2s var(--ease-io) infinite}
+@keyframes hintLine{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* top bar */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:1.4rem clamp(1rem,3vw,2.4rem)}
+.brand{display:flex;align-items:center;gap:.55rem;color:#fff;text-decoration:none}
+.brand svg{width:22px;height:26px}
+.brand b{display:block;font-weight:700;font-size:1.05rem;line-height:1}
+.brand small{display:block;font-size:.5rem;letter-spacing:.5em;color:#aeb8c6;margin-top:.25rem}
+.pill{background:#000;color:#fff;text-decoration:none;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1.4rem;border-radius:99px;border:1px solid rgba(255,255,255,.08);transition:transform .35s var(--ease-out),background .35s,box-shadow .35s}
+.pill:hover{transform:translateY(-2px);background:#fff;color:#000;box-shadow:0 10px 30px rgba(255,230,200,.25)}
+
+/* ═════════════ INTRO (como el video) ═════════════ */
+.js [class*="intro-"],.js .topbar{opacity:0}
+.is-loaded .intro-sky{animation:fadeIn 1.8s .7s ease both}
+.is-loaded .intro-copy{animation:copyMove 3.6s .1s var(--ease-io) both}
+.is-loaded .intro-copy .kicker{animation:kickIn 1.6s .25s var(--ease-out) both}
+.is-loaded .intro-copy .title{animation:blurIn 1.7s .45s var(--ease-out) both}
+.is-loaded .intro-moon{animation:rise 2.6s 1.05s var(--ease-out) both;--from:46vh}
+.is-loaded .intro-mount{animation:rise 2.4s 1.15s var(--ease-out) both;--from:36vh}
+.is-loaded .intro-tb{animation:rise 2.3s 1.25s var(--ease-out) both;--from:42vh}
+.is-loaded .intro-tf{animation:rise 2.2s 1.35s var(--ease-out) both;--from:46vh}
+.is-loaded .intro-cl{animation:slideL 2.8s 1.4s var(--ease-out) both}
+.is-loaded .intro-cr{animation:slideR 2.8s 1.5s var(--ease-out) both}
+.is-loaded .intro-sleigh{animation:fly 3.2s 1.9s var(--ease-out) both}
+.is-loaded .topbar{animation:drop 1.1s 2.9s var(--ease-out) both}
+.is-loaded .intro-hint{animation:fadeIn 1.2s 3.4s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes copyMove{0%,38%{opacity:1;transform:translateY(24vh)}100%{opacity:1;transform:none}}
+@keyframes kickIn{from{opacity:0;letter-spacing:1.3em;filter:blur(6px)}to{opacity:1}}
+@keyframes blurIn{from{opacity:0;filter:blur(18px);transform:scale(1.12)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--from))}25%{opacity:1}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-45vw)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(45vw)}to{opacity:1;transform:none}}
+@keyframes fly{0%{opacity:0;transform:translate(-75vw,14vh) rotate(-6deg)}15%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.no-intro [class*="intro-"],.no-intro .topbar,.no-intro .intro-copy .kicker,.no-intro .intro-copy .title{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.reduce *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+
+/* ═════════════ LEADERBOARD ═════════════ */
+.board{position:relative;z-index:6;margin-top:-24vh;padding:calc(24vh + 3rem) 1.25rem 7rem;
+  background:
+    radial-gradient(ellipse 46% 260px at 50% calc(24vh + 300px),rgba(232,199,158,.13),transparent 72%),
+    linear-gradient(180deg,rgba(3,6,10,0) 0,var(--ink) 24vh,#060d18 60vh,var(--night) 100%)}
+.board-inner{max-width:760px;margin:0 auto}
+.board-head{text-align:center;margin-bottom:3.2rem;will-change:transform}
+.eyebrow{font-size:.66rem;letter-spacing:.8em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;padding-left:.8em}
+.board-head h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.2rem,8vw,5.4rem);line-height:1.05;letter-spacing:.12em;text-shadow:0 0 30px rgba(255,255,255,.14);margin:.25rem 0 .9rem}
+.meta{margin-top:.9rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;align-items:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1.1s ease,transform 1.2s var(--ease-out)}
+.reveal.visible{opacity:1;transform:none}
+
+/* diamante de avatar */
+.dia{--s:52px;position:relative;width:var(--s);height:var(--s);transform:rotate(45deg);border-radius:12px;overflow:hidden;flex-shrink:0;
+  border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.35);background:#1b2a40}
+.dia-in{position:absolute;inset:-21%;transform:rotate(-45deg);display:grid;place-items:center;background:linear-gradient(135deg,hsl(var(--hue) 45% 42%),hsl(calc(var(--hue) + 40) 50% 24%))}
+.dia-in span{font-weight:700;color:#fff;font-size:calc(var(--s)*.32);letter-spacing:.02em}
+.dia-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* podio top 3 */
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:1rem;margin-bottom:3.4rem;will-change:transform}
+.champ{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(40px) scale(.92);transition:opacity .9s ease,transform 1.1s var(--ease-out)}
+.visible .champ{opacity:1;transform:none}
+.champ.p1{transition-delay:.1s}.champ.p2{transition-delay:.25s}.champ.p3{transition-delay:.4s}
+.champ .num{font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.9rem}
+.champ .dia{--s:64px;margin-bottom:1.3rem}
+.champ .cup{width:56px;height:56px;margin-bottom:.4rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.champ .who{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.champ .pts{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.champ.p1 .num{font-size:1.15rem;color:var(--gold)}
+.champ.p1 .dia{--s:86px;border-color:var(--gold);box-shadow:0 0 0 6px rgba(232,199,158,.14),0 0 50px rgba(232,199,158,.45)}
+.champ.p1 .cup{width:78px;height:78px;animation:cupFloat 4s ease-in-out infinite}
+.champ.p1 .who{font-size:1.05rem}
+.champ.p1 .pts{color:var(--gold)}
+.champ.p2 .dia{border-color:var(--silver)}
+.champ.p3 .dia{border-color:var(--bronze)}
+@keyframes cupFloat{50%{transform:translateY(-6px)}}
+
+.prizes{margin:-1.5rem 0 3.4rem;text-align:center}
+.prizes h3{font-size:.68rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.prize-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.prize{padding:1.1rem .85rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.prize:nth-child(1){border-top:2px solid var(--gold)}
+.prize:nth-child(2){border-top:2px solid var(--silver)}
+.prize:nth-child(3){border-top:2px solid var(--bronze)}
+.prize b{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text);margin-bottom:.55rem}
+.prize p{font-size:.72rem;line-height:1.6;color:var(--muted)}
+.prizes-note{margin-top:.9rem;font-size:.62rem;letter-spacing:.08em;color:var(--muted)}
+
+/* filas */
+.rows{display:flex;flex-direction:column;gap:.95rem}
+.row{position:relative;display:grid;grid-template-columns:62px 74px 1fr auto;align-items:center;height:60px;padding-right:2.4rem;color:#14161a;
+  opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s var(--ease-out)}
+.row.in{opacity:1;transform:none}
+.row::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:14px 0 0 14px;
+  background:linear-gradient(90deg,#f6f8fa,#e4e9ef);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.3);transition:filter .35s}
+.row:hover{transform:translateX(8px);transition:transform .45s var(--ease-out)}
+.row:hover::before{filter:brightness(1.06) drop-shadow(0 0 14px rgba(232,199,158,.5))}
+.row .pos{font-weight:800;font-size:.85rem;color:#b07a3a;text-align:center}
+.row .dia{--s:46px;justify-self:start}
+.row .nm{overflow:hidden;min-width:0}
+.row .nm b{display:block;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{display:block;font-size:.68rem;color:#6b7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .xp{font-weight:800;font-size:1.05rem;color:#b07a3a;font-variant-numeric:tabular-nums;text-align:right}
+.row .xp small{font-size:.6rem;font-weight:600;letter-spacing:.1em;margin-left:.25rem;color:#8a6a45}
+.row.top .pos{color:#fff;background:#b07a3a;width:30px;height:30px;line-height:30px;border-radius:50%;justify-self:center;font-size:.75rem}
+.row.r1 .dia{border-color:var(--gold)}.row.r2 .dia{border-color:#aeb7c3}.row.r3 .dia{border-color:var(--bronze)}
+.row.skeleton::before{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:shimmer 1.4s linear infinite;box-shadow:none}
+@keyframes shimmer{to{background-position:-200% 0}}
+.state{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:.9rem}
+.state button{margin-top:1rem;background:#fff;color:#000;border:0;border-radius:99px;padding:.6rem 1.3rem;font:600 .72rem 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+
+/* buscador */
+.finder{position:relative;max-width:440px;margin:0 auto 2.2rem}
+.finder input{width:100%;padding:.9rem 1.2rem .9rem 2.8rem;border-radius:99px;border:1px solid var(--line);color:#fff;font:400 .85rem 'Poppins',sans-serif;outline:none;transition:border-color .3s,background-color .3s;
+  background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d9bb0' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 1.1rem 50%/16px no-repeat}
+.finder input::placeholder{color:var(--muted)}
+.finder input:focus{border-color:rgba(232,199,158,.6);background-color:rgba(255,255,255,.08)}
+.find-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;background:rgba(10,18,32,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.find-results[hidden],.finder[hidden]{display:none}
+.find-results button{display:flex;align-items:center;gap:1rem;width:100%;padding:.7rem 1.1rem;background:none;border:0;color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .2s}
+.find-results button:hover{background:rgba(255,255,255,.06)}
+.find-results .dia{--s:28px;border-width:2px}
+.find-results span{flex:1;min-width:0}
+.find-results b{display:block;font-size:.85rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.find-results small{font-size:.7rem;color:var(--muted)}
+.find-results em{font-style:normal;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,199,158,.4);padding:.25rem .6rem;border-radius:99px}
+.find-results .none{padding:1rem;text-align:center;color:var(--muted);font-size:.8rem}
+
+/* tu fila */
+.row.me::before{background:linear-gradient(90deg,#fff4df,#eed6ad)}
+.row.me .pos{color:#8a5a20}
+.row .tu{font-style:normal;display:inline-block;margin-left:.6rem;padding:.1rem .5rem;border-radius:99px;background:#14161a;color:var(--gold);font-size:.58rem;letter-spacing:.14em;vertical-align:middle}
+.row.flash::before{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{filter:none}20%,60%{filter:brightness(1.12) drop-shadow(0 0 18px rgba(232,199,158,.95))}}
+.champ.is-me .who::after{content:' · You';color:var(--gold)}
+
+/* huecos y paginación */
+.gap{display:flex;flex-direction:column;align-items:center;gap:.1rem;background:none;border:0;color:var(--muted);cursor:pointer;padding:.2rem 0;font:inherit;transition:color .3s}
+.gap span{letter-spacing:.4em}
+.gap em{font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.gap:hover{color:var(--gold)}
+.gap:disabled{opacity:.4;cursor:wait}
+.more{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:2.4rem}
+.more-info{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.more-btns{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+.btn{border-radius:99px;padding:.75rem 1.5rem;font:600 .68rem 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .35s var(--ease-out),background .3s,color .3s,border-color .3s}
+.btn.solid{background:#fff;color:#000;border:1px solid #fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* barra fija "Tu posición" */
+.mebar{position:fixed;left:50%;bottom:1.1rem;z-index:40;width:min(580px,calc(100% - 1.4rem));display:flex;align-items:center;gap:1rem;
+  padding:.65rem .7rem .65rem 1.2rem;border-radius:22px;background:rgba(10,18,32,.86);backdrop-filter:blur(16px);
+  border:1px solid rgba(232,199,158,.38);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(232,199,158,.12);
+  transform:translate(-50%,160%);opacity:0;transition:transform .6s var(--ease-out),opacity .4s;pointer-events:none}
+.mebar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.mebar .dia{--s:34px;border-color:var(--gold)}
+.me-txt{flex:1;min-width:0;margin-left:.3rem}
+.me-txt small{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.me-txt b{font-size:1.1rem;font-weight:800}
+.me-txt b span{font-size:.72rem;font-weight:500;color:var(--muted)}
+.me-txt em{display:block;font-style:normal;font-size:.7rem;color:var(--gold-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-xp{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.me-xp small{font-size:.58rem;margin-left:.2rem;color:var(--muted)}
+.me-go{background:#fff;color:#000;border:0;border-radius:99px;padding:.6rem 1.1rem;font:600 .65rem 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.me-x{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:0 .3rem;line-height:1}
+.me-x:hover{color:#fff}
+@media (max-width:600px){.me-xp{display:none}.mebar{gap:.6rem}}
+
+footer{text-align:center;padding:2.5rem 1rem 3rem;color:var(--muted);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;background:var(--night)}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+@media (max-width:600px){
+  .podium{gap:.4rem}
+  .champ .dia{--s:50px}.champ.p1 .dia{--s:66px}
+  .champ .cup{width:42px;height:42px}.champ.p1 .cup{width:58px;height:58px}
+  .champ .who{font-size:.7rem}.champ.p1 .who{font-size:.85rem}
+  .prize-list{grid-template-columns:1fr}
+  .row{grid-template-columns:44px 60px 1fr auto;height:56px;padding-right:1.9rem}
+  .row .dia{--s:40px}
+  .row .xp{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="inicio">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Home">
+      <svg viewBox="0 0 22 26" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"><path d="M11 1.5l3.2 5H12.6l4.2 5.5h-2l4.7 6.5H2.5L7.2 12h-2l4.2-5.5H7.8z"/><path d="M9.6 18.5v4.5h2.8v-4.5"/></svg>
+      <span><b>Christmas</b><small>OF THE ELF</small></span>
+    </a>
+    <a class="pill" href="#ranking-top">View ranking</a>
+  </header>
+
+  <div class="layer" data-speed=".85" data-depth="6"><div class="intro-sky"><div class="sky"><canvas id="stars"></canvas></div></div></div>
+  <div class="layer" data-speed=".62" data-depth="28"><div class="intro-cr"><canvas class="cloud drift-2" id="cloud-tr"></canvas></div></div>
+  <div class="layer" data-speed=".55" data-depth="14"><div class="intro-moon"><div class="moon"><canvas id="moon"></canvas></div></div></div>
+  <div class="layer" data-speed=".5" data-depth="10" id="copy-layer"><div class="intro-copy"><div class="hero-copy">
+    <h1 class="title">Elf Event</h1>
+    <div class="kicker">2026 2027</div>
+    <p class="event-description">Share your Christmas adventures with the elf and win prizes at the end of the New Year.</p>
+  </div></div></div>
+  <div class="layer" data-speed=".46" data-depth="34"><div class="intro-cl"><canvas class="cloud drift" id="cloud-l"></canvas></div></div>
+  <div class="layer" data-speed=".53" data-depth="22"><div class="intro-sleigh"><div class="sleigh"><div class="sleigh-bob" id="sleigh"></div></div></div></div>
+  <div class="layer" data-speed=".3" data-depth="8"><div class="intro-mount"><canvas id="mountains"></canvas></div></div>
+  <div class="layer" data-speed=".14" data-depth="4"><div class="intro-tb"><canvas id="trees-back"></canvas></div></div>
+  <div class="layer" data-speed="0" data-depth="0"><div class="intro-tf"><canvas id="trees-front"></canvas></div></div>
+</section>
+
+<!-- ══════════ LEADERBOARD ══════════ -->
+<main class="board" id="ranking">
+  <a class="hint intro-hint" href="#ranking-top">Scroll to view the ranking<i></i></a>
+  <div class="board-inner">
+    <div class="board-head reveal" id="ranking-top" data-par=".1">
+      <div class="eyebrow">Hall of fame</div>
+      <h2>Elf Helpers</h2>
+      <div class="meta"><span id="meta-count">—</span><span>·</span><span id="meta-time">—</span></div>
+    </div>
+    <div class="reveal" id="podium-wrap"><div class="podium" id="podium" data-par=".05"></div></div>
+    <section class="prizes reveal" aria-labelledby="prizes-title">
+      <h3 id="prizes-title">Prizes for the Top 3</h3>
+      <div class="prize-list">
+        <article class="prize"><b>1st Place · Grand Prize</b><p>An exclusive festive reward for the event's top helper.</p></article>
+        <article class="prize"><b>2nd Place · Runner-Up Prize</b><p>A special holiday reward for an outstanding season.</p></article>
+        <article class="prize"><b>3rd Place · Podium Prize</b><p>A festive reward to celebrate your place among the top helpers.</p></article>
+      </div>
+      <p class="prizes-note">Specific prize details will be announced at the end of the event.</p>
+    </section>
+    <div class="finder"><input id="find" type="search" placeholder="Are you a helper? Search for your SL name" autocomplete="off" aria-label="Search player"><div class="find-results" id="find-results" hidden></div></div>
+    <div class="rows" id="rows" aria-live="polite"></div>
+    <div class="more"><div class="more-info" id="more-info"></div><div class="more-btns"><button class="btn solid" id="more-btn" type="button" hidden>View more</button><button class="btn ghost" id="tail-btn" type="button" hidden>View last</button></div></div>
+  </div>
+</main>
+<aside class="mebar" id="mebar" aria-live="polite"></aside>
+
+<footer>RSStore Elf Event Ranking 2026</footer>
+
+<script>
+/* ══════════ UTILIDADES ══════════ */
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const REDUCE = document.documentElement.classList.contains('reduce');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const FX_DPR = Math.min(DPR, 1.5); // nieve y estrellas: no necesitan retina completa
+function fit(canvas, d = DPR) { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(1, Math.round(r.width * d)); canvas.height = Math.max(1, Math.round(r.height * d)); return [canvas.width, canvas.height]; }
+
+/* ══════════ LUNA ══════════ */
+function drawMoon() {
+  const c = document.getElementById('moon'), S = 640; c.width = c.height = S;
+  const g = c.getContext('2d'), R = rng(7), r = S / 2;
+  g.save(); g.beginPath(); g.arc(r, r, r, 0, Math.PI * 2); g.clip();
+  let gr = g.createRadialGradient(r * .8, r * .75, r * .1, r, r, r);
+  gr.addColorStop(0, '#fbe9d0'); gr.addColorStop(.55, '#ecceaa'); gr.addColorStop(1, '#c89c74');
+  g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  g.filter = 'blur(14px)';
+  [[.32,.35,.2,.13],[.55,.3,.16,.1],[.62,.55,.2,.16],[.38,.62,.13,.09],[.7,.38,.09,.07],[.45,.45,.1,.08]].forEach(([x,y,a,b]) => {
+    g.fillStyle = 'rgba(150,108,78,.42)'; g.beginPath(); g.ellipse(x*S, y*S, a*S, b*S, R()*3, 0, Math.PI*2); g.fill();
+  });
+  g.filter = 'blur(2px)';
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${R()<.5?'120,88,64':'255,240,220'},${R()*.18})`; g.beginPath(); g.arc(R()*S, R()*S, R()*5+1, 0, Math.PI*2); g.fill(); }
+  g.filter = 'none';
+  for (let i = 0; i < 26; i++) {
+    const x = R()*S, y = R()*S, cr = R()*16+4;
+    g.strokeStyle = 'rgba(255,242,222,.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x+1, y+1, cr, 0, Math.PI*2); g.stroke();
+    g.fillStyle = 'rgba(130,95,70,.25)'; g.beginPath(); g.arc(x, y, cr*.85, 0, Math.PI*2); g.fill();
+  }
+  gr = g.createRadialGradient(r*.85, r*.8, r*.55, r, r, r);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(90,55,35,.45)');
+  g.fillStyle = gr; g.fillRect(0, 0, S, S); g.restore();
+}
+
+/* ══════════ NUBES (volumétricas, dibujadas por puffs) ══════════ */
+function drawCloud(id, seed, opt = {}) {
+  const c = document.getElementById(id), W = 1100, H = 520; c.width = W; c.height = H;
+  const g = c.getContext('2d'), R = rng(seed);
+  const base = opt.color || '232,234,238';
+  const n = opt.puffs || 120;
+  for (let i = 0; i < n; i++) {
+    const t = (R() + R() + R()) / 3;
+    const x = W * (.08 + .84 * t), edge = 1 - Math.abs(t - .5) * 1.6;
+    const y = H * (.42 + (R() - .3) * .38 * edge) + (1 - edge) * H * .14;
+    const rad = H * (.08 + R() * .2) * (.45 + edge * .7);
+    const gr = g.createRadialGradient(x, y - rad*.2, 0, x, y, rad);
+    gr.addColorStop(0, `rgba(${base},${opt.alpha || .55})`); gr.addColorStop(.6, `rgba(${base},${(opt.alpha || .55) * .35})`); gr.addColorStop(1, `rgba(${base},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.fill();
+  }
+  for (let i = 0; i < n * .8; i++) {
+    const t = (R() + R()) / 2, x = W * (.12 + .76 * t), edge = 1 - Math.abs(t - .5) * 1.8;
+    const y = H * (.36 - .18 * edge + R() * .2), rad = H * (.03 + R() * .07);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, `rgba(${base},${(opt.alpha || .55) * .9})`); gr.addColorStop(1, `rgba(${base},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.fill();
+  }
+  g.globalCompositeOperation = 'source-atop';
+  const sh = g.createLinearGradient(0, H*.15, 0, H*.85);
+  sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.45, 'rgba(200,205,215,0)'); sh.addColorStop(1, `rgba(${opt.shade || '38,48,64'},.75)`);
+  g.fillStyle = sh; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over';
+}
+
+/* ══════════ MONTAÑAS NEVADAS ══════════ */
+function ridge(n, R, top, bottom, peaks) {
+  // picos triangulares superpuestos + ruido fractal => cordillera alpina
+  const P = Array.from({ length: peaks }, () => ({ c: R(), w: .06 + R() * .14, h: .35 + R() * .65 }));
+  const noise = new Array(n + 1).fill(0);
+  for (let o = 0, amp = 1, f = 8; o < 5; o++, amp *= .5, f *= 2) {
+    const ph = R() * 100, pts = Array.from({ length: f + 2 }, () => R() * 2 - 1);
+    for (let i = 0; i <= n; i++) { const u = i / n * f, k = Math.floor(u), t = u - k; noise[i] += amp * (pts[k] * (1 - t) + pts[k + 1] * t); }
+  }
+  return noise.map((nz, i) => {
+    const x = i / n; let h = 0;
+    for (const p of P) h = Math.max(h, p.h * (1 - Math.abs(x - p.c) / p.w));
+    h = clamp(h, 0, 1) * .8 + .12 + nz * .07;
+    return bottom - (bottom - top) * clamp(h, 0, 1);
+  });
+}
+function drawMountains() {
+  const c = document.getElementById('mountains'), [W, H] = fit(c), g = c.getContext('2d'), R = rng(21);
+  g.clearRect(0, 0, W, H);
+  const N = 400, sx = W / N;
+  const shape = p => { const path = new Path2D(); path.moveTo(0, H); p.forEach((y, i) => path.lineTo(i * sx, y)); path.lineTo(W, H); path.closePath(); return path; };
+  // cordillera lejana (brumosa)
+  let p = ridge(N, R, H * .08, H * .7, 14), path = shape(p);
+  let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#9fb1c4'); gr.addColorStop(.6, '#4a5f78'); gr.addColorStop(1, '#22324a');
+  g.globalAlpha = .55; g.fillStyle = gr; g.fill(path); g.globalAlpha = 1;
+  // cordillera frontal nevada
+  p = ridge(N, R, H * .2, H * .85, 16); path = shape(p);
+  gr = g.createLinearGradient(0, H * .2, 0, H); gr.addColorStop(0, '#e9f0f7'); gr.addColorStop(.35, '#aebfd0'); gr.addColorStop(.7, '#516a86'); gr.addColorStop(1, '#1a2840');
+  g.fillStyle = gr; g.fill(path);
+  g.save(); g.clip(path);
+  // lado en sombra de cada ladera
+  for (let i = 1; i < N; i++) {
+    const slope = p[i + 1] - p[i - 1];
+    if (slope > 0) { g.fillStyle = `rgba(40,58,82,${clamp(slope / (sx * 2) * .35, 0, .45)})`; g.fillRect(i * sx, p[i], sx + 1, H); }
+  }
+  // grietas de roca que bajan desde la cresta
+  for (let k = 0; k < W / (1.6 * DPR); k++) {
+    const x = R() * W, i = Math.min(N - 1, Math.floor(x / sx)), y0 = p[i] + (p[i + 1] - p[i]) * ((x % sx) / sx);
+    const slope = (p[i + 1] - p[i]) / sx, len = (R() * .3 + .04) * H, dx = slope * len * .5;
+    const dark = R() < .7;
+    g.strokeStyle = dark ? `rgba(30,44,62,${.12 + R() * .3})` : `rgba(245,250,255,${.15 + R() * .3})`;
+    g.lineWidth = (R() * 1.3 + .4) * DPR;
+    g.beginPath(); g.moveTo(x, y0 + (2 + R() * 10) * DPR); g.quadraticCurveTo(x + dx * .4 + (R() - .5) * 6 * DPR, y0 + len * .5, x + dx, y0 + len); g.stroke();
+  }
+  gr = g.createLinearGradient(0, H * .5, 0, H); gr.addColorStop(0, 'rgba(12,20,34,0)'); gr.addColorStop(1, 'rgba(12,20,34,.95)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+}
+
+/* ══════════ BOSQUE DE PINOS ══════════ */
+function pine(g, x, base, h, w, R) {
+  const tiers = Math.max(7, Math.round(h / (6 * DPR))), top = base - h, Rt = [], Lt = [];
+  for (let i = 1; i <= tiers; i++) {
+    const t = i / tiers, y = top + h * .93 * t, hw = (w / 2) * Math.pow(t, .9) * (.8 + R() * .4), dy = h * .93 / tiers;
+    Rt.push([x + hw * .42, y - dy * .7], [x + hw, y + dy * .15]);
+    Lt.push([x - hw * .42, y - dy * .65], [x - hw * (.9 + R()*.2), y + dy * .1]);
+  }
+  g.beginPath(); g.moveTo(x, top);
+  Rt.forEach(([a, b]) => g.lineTo(a, b)); g.lineTo(x + w * .05, base + 2); g.lineTo(x - w * .05, base + 2);
+  for (let i = Lt.length - 1; i >= 0; i--) g.lineTo(Lt[i][0], Lt[i][1]);
+  g.closePath(); g.fill();
+}
+function drawTrees(id, seed, color, minH, varH, step, solid = 0) {
+  const c = document.getElementById(id), [W, H] = fit(c), g = c.getContext('2d'), R = rng(seed);
+  g.clearRect(0, 0, W, H); g.fillStyle = color;
+  const B = H * (1 - solid); if (solid) g.fillRect(0, B, W, H - B);
+  for (let x = -20 * DPR; x < W + 20 * DPR; x += (step[0] + R() * step[1]) * DPR) {
+    const h = B * (minH + R() * varH); pine(g, x, B, h, h * (.26 + R() * .1), R);
+  }
+  g.fillRect(0, H - 2 * DPR, W, 2 * DPR);
+  if (solid) { const f = g.createLinearGradient(0, B * .7, 0, B + 1); f.addColorStop(0, 'rgba(3,6,10,0)'); f.addColorStop(1, color); g.fillStyle = f; g.fillRect(0, B * .7, W, B * .3 + 2); }
+}
+
+/* ══════════ TRINEO + RENOS (SVG) ══════════ */
+function deer(x, y, d) {
+  return `<g transform="translate(${x} ${y})">
+    <ellipse cx="24" cy="20" rx="12.5" ry="5.6"/>
+    <path d="M32 18.5Q37 14 40.5 7.5L45 9Q42 17 35.5 22.5Z"/>
+    <path d="M40 5.8Q44.5 3.8 49.5 6.6Q50.6 8.4 48.2 9.2Q44.2 9.8 41 10.2Z"/>
+    <path d="M42 5.5L39.6 0M40.8 2.2L37 .6M43.6 5L45.2-.8M44.5 2.1L47.8.9" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M12 18L7.6 15.4L11 19.6Z"/>
+    <g class="leg" style="animation-delay:${d}s"><path d="M33 23L39.5 29.5L44 28.6M30.5 24L35 31.2L39.6 31.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="leg b" style="animation-delay:${d}s"><path d="M16.5 23L9.5 28.4L4.6 27.2M18.5 24.2L13.4 31.2L8.6 32.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>`;
+}
+function buildSleigh() {
+  const D = [[66, 3, 0], [112, 0, .14], [158, 2.5, .28], [204, -.5, .42]];
+  document.getElementById('sleigh').innerHTML = `<svg viewBox="0 -4 262 42" fill="currentColor" aria-hidden="true">
+    <path d="M37 13.5L102 10.5L148 8L194 10.5L240 7.5" fill="none" stroke="currentColor" stroke-width=".55" opacity=".85"/>
+    <g>
+      <path d="M2 30.5Q-.5 34 4 34.4L50 34.4Q57.5 33.8 58.5 27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M10 34V29M44 34V29" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M10 15Q9 5.5 15 4.6Q20.5 5.5 19.5 15Z"/>
+      <path d="M6 29.5L8 17Q9 14 13 14L18 14L20 19L40 19Q46 19 48 15Q50 11 54.5 12Q56.6 13.4 54.5 15.4Q51.2 17.6 51 22L49 29.5Z"/>
+      <path d="M21 19Q22 11.8 27 12.4Q33 13 33.2 19Z"/>
+      <circle cx="27" cy="9.6" r="3.3"/>
+      <path d="M24.3 8.3Q27 2.6 31.4 4.4L33.6 7L29 8Z"/>
+      <path d="M31 15.2L37 13.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    ${D.map(([x, y, d]) => deer(x, y, d)).join('')}
+  </svg>`;
+}
+
+/* ══════════ ESTRELLAS (titilan) ══════════ */
+const stars = { c: null, g: null, list: [] };
+function setupStars() {
+  const c = stars.c = document.getElementById('stars'), [W, H] = fit(c, FX_DPR); stars.g = c.getContext('2d');
+  const R = rng(3), n = Math.round(W * H / (2600 * FX_DPR * FX_DPR));
+  stars.list = Array.from({ length: n }, () => ({ x: R() * W, y: R() * H * .75, r: (R() < .08 ? 1.6 : .4 + R() * .9) * FX_DPR, a: .3 + R() * .7, s: .6 + R() * 2.2, p: R() * 6.28 }));
+}
+function drawStars(t) {
+  const { g, c, list } = stars; g.clearRect(0, 0, c.width, c.height); g.fillStyle = '#fff';
+  for (const s of list) { g.globalAlpha = s.a * (.55 + .45 * Math.sin(t * .001 * s.s + s.p)); g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill(); }
+  g.globalAlpha = 1;
+}
+
+/* ══════════ NIEVE CON PROFUNDIDAD ══════════ */
+const snow = { c: document.getElementById('snow'), flakes: [], sprite: document.createElement('canvas') };
+(function () { // copo suave pre-renderizado: un drawImage por copo en vez de un gradiente por frame
+  const S = snow.sprite, g = S.getContext('2d'); S.width = S.height = 32;
+  const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, '#fff'); gr.addColorStop(.45, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+})();
+function setupSnow() {
+  const [W, H] = fit(snow.c, FX_DPR); snow.g = snow.c.getContext('2d');
+  const n = Math.min(240, Math.round(W * H / (9000 * FX_DPR * FX_DPR)));
+  snow.flakes = Array.from({ length: n }, () => { const z = Math.random() ** 1.6; return { x: Math.random() * W, y: Math.random() * H, z, s: (2 + z * 7) * FX_DPR, a: .3 + z * .55, vy: (.25 + z * 1.4) * FX_DPR, p: Math.random() * 6.28 }; });
+}
+function drawSnow(t, wind) {
+  const { g, c, sprite } = snow, W = c.width, H = c.height; g.clearRect(0, 0, W, H);
+  for (const f of snow.flakes) {
+    f.y += f.vy; f.x += (Math.sin(t * .0008 + f.p) * .35 + wind * (.4 + f.z * 1.6)) * FX_DPR;
+    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+    if (f.x > W + 10) f.x = -10; else if (f.x < -10) f.x = W + 10;
+    g.globalAlpha = f.a; g.drawImage(sprite, f.x - f.s / 2, f.y - f.s / 2, f.s, f.s);
+  }
+  g.globalAlpha = 1;
+}
+
+/* ══════════ PARALLAX: scroll + ratón ══════════ */
+const layers = [...document.querySelectorAll('.hero .layer')].map(el => ({ el, k: +el.dataset.speed, d: +el.dataset.depth }));
+const copyLayer = document.getElementById('copy-layer');
+const hint = document.querySelector('.hint');
+const parEls = [...document.querySelectorAll('[data-par]')].map(el => ({ el, k: +el.dataset.par }));
+const mouse = { tx: 0, ty: 0, x: 0, y: 0 };
+addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; });
+addEventListener('deviceorientation', e => { if (e.gamma != null) { mouse.tx = clamp(e.gamma / 30, -1, 1); mouse.ty = clamp((e.beta - 45) / 30, -1, 1); } });
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+
+let lastY = -1, lastMx = 9, lastMy = 9;
+function frame(t) {
+  mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
+  const y = scrollY, vh = innerHeight;
+  // solo recalcula capas si cambió el scroll o el ratón (evita escribir estilos en cada frame)
+  const moved = y !== lastY || Math.abs(mouse.x - lastMx) > .001 || Math.abs(mouse.y - lastMy) > .001;
+  lastY = y; lastMx = mouse.x; lastMy = mouse.y;
+  if (y < vh * 1.3) drawStars(t);
+  if (moved && y < vh * 1.3) {
+    for (const L of layers) L.el.style.transform = `translate3d(${(-mouse.x * L.d).toFixed(2)}px,${(y * L.k - mouse.y * L.d * .5).toFixed(2)}px,0)`;
+    copyLayer.style.opacity = clamp(1 - y / (vh * .55), 0, 1);
+    hint.style.opacity = clamp(1 - y / (vh * .35), 0, 1);
+  }
+  // parallax suave dentro del ranking: el encabezado y el podio llegan más lentos que la página
+  if (moved && y > vh * .3) for (const P of parEls) {
+    const r = P.el.parentElement.getBoundingClientRect();
+    if (r.top < vh && r.bottom > 0) P.el.style.transform = `translate3d(${(mouse.x * P.k * 40).toFixed(2)}px,${((r.top - vh * .35) * P.k).toFixed(2)}px,0)`;
+  }
+  drawSnow(t, mouse.x * .6);
+  requestAnimationFrame(frame);
+}
+
+/* ══════════ ARRANQUE ══════════ */
+function drawViewportArt() {
+  drawMountains();
+  drawTrees('trees-back', 11, '#0d1828', .42, .4, [9, 14]);
+  drawTrees('trees-front', 12, '#03060a', .55, .45, [13, 20], .38);
+  setupStars(); setupSnow();
+}
+drawMoon(); buildSleigh();
+drawCloud('cloud-tr', 5); drawCloud('cloud-l', 8, { puffs: 150 });
+drawViewportArt();
+let rt; addEventListener('resize', () => { lastY = -1; }); addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawViewportArt, 180); });
+requestAnimationFrame(frame);
+
+const start = () => document.documentElement.classList.add('is-loaded');
+if (REDUCE) start();
+else Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => requestAnimationFrame(start));
+
+/* ════════════════════════════════════════════════════════════
+   LEADERBOARD · base de datos
+   Rellena SUPABASE_URL y SUPABASE_KEY cuando tengas el proyecto.
+   El ranking solo muestra jugadores REGISTRADOS en Supabase; el registro lo crea
+   el script del juego en SL (ver elf-ranking.lsl y la Edge Function "elf").
+   Esquema (tabla + vista con posición): ver supabase_schema.sql
+
+   ¿Quién eres tú? La página lo sabe así, en este orden:
+     1) ?uuid=<avatar_uuid> en la URL (el objeto de SL abre la web con
+        llLoadURL(id, "Ver ranking", URL + "?uuid=" + (string)id))
+     2) lo último que eligió en el buscador ("Soy yo"), guardado en el navegador
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  SUPABASE_URL: '',          // ej. 'https://xxxxxxxx.supabase.co'
+  SUPABASE_KEY: '',          // clave pública (anon / publishable), nunca la service_role
+  VIEW: 'elf_leaderboard',   // vista con la columna "position"
+  FIRST_PAGE: 10,            // filas que se ven al entrar
+  PAGE: 20,                  // filas por cada "Ver más"
+  AROUND: 3,                 // vecinos por arriba y por abajo de tu posición
+  REFRESH_MS: 60000
+};
+
+const NULL_KEY = '00000000-0000-0000-0000-000000000000';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const slPicture = id => `https://picture-service.secondlife.com/${id}/256x192.jpg`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hueOf = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const initials = n => String(n).replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+const fmt = n => n.toLocaleString('es-ES');
+const pad = n => String(n).padStart(2, '0');
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+function normalize(row) {
+  const uuid = row.avatar_uuid || '';
+  const user = row.username || '';
+  const tex = row.profile_image_uuid;
+  return { pos: Number(row.position), uuid, user, name: row.display_name || user || `Avatar-${uuid.slice(0, 8)}`,
+    xp: Number(row.experience) || 0, img: tex && tex !== NULL_KEY ? slPicture(tex) : null };
+}
+
+/* ── API real (Supabase / PostgREST) ── */
+const liveApi = {
+  async req(path, headers = {}) {
+    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_KEY}`, ...headers } });
+    if (!res.ok) throw new Error(`Supabase ${res.status}`);
+    return res;
+  },
+  async page(from, to) {
+    const res = await this.req(`${CONFIG.VIEW}?select=*&order=position.asc`, { Range: `${from}-${to}`, 'Range-Unit': 'items', Prefer: 'count=exact' });
+    const total = parseInt((res.headers.get('content-range') || '').split('/')[1], 10);
+    const rows = (await res.json()).map(normalize);
+    return { rows, total: Number.isFinite(total) ? total : rows.length };
+  },
+  async range(a, b) { return (await (await this.req(`${CONFIG.VIEW}?select=*&position=gte.${a}&position=lte.${b}&order=position.asc`)).json()).map(normalize); },
+  async me(uuid) { const r = await (await this.req(`${CONFIG.VIEW}?select=*&avatar_uuid=eq.${encodeURIComponent(uuid)}`)).json(); return r[0] ? normalize(r[0]) : null; },
+  async search(q) {
+    const s = encodeURIComponent(q);
+    return (await (await this.req(`${CONFIG.VIEW}?select=*&or=(display_name.ilike.*${s}*,username.ilike.*${s}*)&order=position.asc&limit=6`)).json()).map(normalize);
+  }
+};
+
+const CONFIGURED = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY);
+const api = liveApi;
+
+/* ── estado ── */
+const state = { total: 0, players: new Map(), top: 0, tail: false, me: null, meUuid: null, meMissing: false, meVisible: false };
+(function whoAmI() {
+  const q = new URLSearchParams(location.search), fromUrl = q.get('uuid') || q.get('avatar');
+  if (fromUrl && UUID_RE.test(fromUrl)) { store.set('elf_me', fromUrl.toLowerCase()); state.meUuid = fromUrl.toLowerCase(); return; }
+  const saved = store.get('elf_me');
+  if (saved === 'none') return;
+  if (saved && UUID_RE.test(saved)) state.meUuid = saved;
+})();
+const addRows = rows => rows.forEach(p => state.players.set(p.pos, p));
+const isMe = p => state.meUuid && p.uuid.toLowerCase() === state.meUuid;
+
+/* ── vistas ── */
+const avatarHTML = p => `<div class="dia"><div class="dia-in" style="--hue:${hueOf(p.uuid || p.name)}"><span>${esc(initials(p.name))}</span>${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div></div>`;
+const CUP = { 1: ['#fff1c9', '#e8c79e', '#a8773e'], 2: ['#ffffff', '#cfd7e2', '#7e8896'], 3: ['#f6c9a2', '#c58b5a', '#7a4a22'] };
+const cupSVG = pos => { const [a, b, c] = CUP[pos]; return `<svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cg${pos}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+  <path d="M19 12H10c0 10 5 15 11 16M45 12h9c0 10-5 15-11 16" fill="none" stroke="url(#cg${pos})" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M18 7h28v12c0 10-6 18-14 18S18 29 18 19z" fill="url(#cg${pos})"/><rect x="28.5" y="36" width="7" height="8" fill="url(#cg${pos})"/>
+  <rect x="21" y="44" width="22" height="5" rx="1.5" fill="url(#cg${pos})"/><rect x="17" y="49" width="30" height="7" rx="2" fill="${c}"/>
+  <text x="32" y="25" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="11" fill="${c}">${pos}</text></svg>`; };
+
+function renderPodium() {
+  const P = [2, 1, 3].map(i => state.players.get(i));
+  document.getElementById('podium').innerHTML = P.map(p => p ? `<div class="champ p${p.pos}${isMe(p) ? ' is-me' : ''}">
+    <div class="num">${pad(p.pos)}</div>${avatarHTML(p)}${cupSVG(p.pos)}
+    <div class="who" title="${esc(p.name)}">${esc(p.name)}</div><div class="pts"><span data-xp="${p.xp}">0</span> XP</div></div>` : '<div></div>').join('');
+  if (document.getElementById('podium-wrap').classList.contains('visible')) document.querySelectorAll('#podium [data-xp]').forEach(countUp);
+}
+
+const rowsEl = document.getElementById('rows');
+const rowIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const r = e.target; r.classList.add('in'); countUp(r.querySelector('[data-xp]')); rowIO.unobserve(r);
+}), { threshold: .15 });
+const meIO = new IntersectionObserver(es => es.forEach(e => { state.meVisible = e.isIntersecting; updateMeBar(); }), { threshold: .6 });
+
+function rowNode(p) {
+  const me = isMe(p), key = `${p.pos}|${p.uuid}|${p.xp}|${me}`;
+  const old = rowsEl.querySelector(`[data-key="${CSS.escape(key)}"]`);
+  if (old) return old;
+  const d = document.createElement('div');
+  d.className = `row${p.pos <= 3 ? ` top r${p.pos}` : ''}${me ? ' me' : ''}`;
+  d.dataset.key = key; d.dataset.pos = p.pos;
+  d.innerHTML = `<div class="pos">${pad(p.pos)}</div>${avatarHTML(p)}
+    <div class="nm"><b title="${esc(p.name)}">${esc(p.name)}${me ? '<i class="tu">You</i>' : ''}</b>${p.user && p.user !== p.name ? `<small>${esc(p.user)}</small>` : ''}</div>
+    <div class="xp"><span data-xp="${p.xp}">0</span><small>XP</small></div>`;
+  d.style.transitionDelay = `${(rowsEl.dataset.n = (+rowsEl.dataset.n || 0) + 1) % 6 * 60}ms`;
+  rowIO.observe(d);
+  return d;
+}
+
+function renderList() {
+  const ps = [...state.players.values()].sort((a, b) => a.pos - b.pos);
+  if (!ps.length) { rowsEl.innerHTML = '<div class="state">No one has visited the Elf yet. Be the first!</div>'; return; }
+  rowsEl.dataset.n = 0;
+  const nodes = []; let prev = 0;
+  for (const p of ps) {
+    if (prev && p.pos > prev + 1) {
+      const g = document.createElement('button'); g.className = 'gap'; g.type = 'button';
+      g.innerHTML = `<span>• • •</span><em>${fmt(p.pos - prev - 1)} positions · view</em>`;
+      const a = prev + 1, b = Math.min(p.pos - 1, prev + CONFIG.PAGE);
+      g.onclick = () => fillGap(a, b, g);
+      nodes.push(g);
+    }
+    nodes.push(rowNode(p)); prev = p.pos;
+  }
+  rowsEl.replaceChildren(...nodes);
+  meIO.disconnect(); state.meVisible = false;
+  const mine = rowsEl.querySelector('.row.me'); if (mine) meIO.observe(mine);
+  renderMore();
+}
+
+function renderMore() {
+  const btnMore = document.getElementById('more-btn'), btnTail = document.getElementById('tail-btn');
+  const tailFrom = Math.max(1, state.total - CONFIG.PAGE + 1);
+  btnMore.hidden = state.top >= state.total;
+  btnTail.hidden = state.tail || state.top >= tailFrom - 1 || state.total <= CONFIG.FIRST_PAGE;
+  document.getElementById('more-info').textContent = state.total ? `Top ${fmt(Math.min(state.top, state.total))} of ${fmt(state.total)} helpers` : '';
+}
+
+function countUp(node) {
+  if (!node || node.dataset.done) return; node.dataset.done = 1;
+  const to = +node.dataset.xp, t0 = performance.now(), D = REDUCE ? 1 : 1300;
+  (function step(t) { const p = clamp((t - t0) / D, 0, 1); node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+
+/* ── tu posición ── */
+const meBar = document.getElementById('mebar');
+function renderMeBar() {
+  const me = state.me;
+  if (!me) {
+    if (!state.meMissing) { meBar.classList.remove('show'); return; }
+    meBar.innerHTML = `<div class="me-txt"><small>Your position</small><b>You are not in the ranking yet</b><em>Touch the Elf in Second Life to register and start earning XP</em></div>
+      <button class="me-x" type="button" aria-label="Close">×</button>`;
+    meBar.querySelector('.me-x').onclick = forgetMe; updateMeBar(); return;
+  }
+  const prev = state.players.get(me.pos - 1);
+  const gap = me.pos === 1 ? 'You are helper number 1!' : prev ? `You need ${fmt(prev.xp - me.xp + 1)} XP to surpass ${esc(prev.name)}` : '';
+  meBar.innerHTML = `${avatarHTML(me)}
+    <div class="me-txt"><small>Your position</small><b>#${fmt(me.pos)} <span>of ${fmt(state.total)}</span></b><em>${gap}</em></div>
+    <div class="me-xp">${fmt(me.xp)}<small>XP</small></div>
+    <button class="me-go" type="button">View</button><button class="me-x" type="button" aria-label="Not me" title="Not me">×</button>`;
+  meBar.querySelector('.me-go').onclick = goToMe;
+  meBar.querySelector('.me-x').onclick = forgetMe;
+  updateMeBar();
+}
+function forgetMe() { store.set('elf_me', 'none'); state.meUuid = null; state.me = null; state.meMissing = false; renderMeBar(); renderPodium(); renderList(); }
+function updateMeBar() {
+  const inBoard = document.getElementById('ranking').getBoundingClientRect().top < innerHeight * .5;
+  meBar.classList.toggle('show', (!!state.me || state.meMissing) && inBoard && !state.meVisible);
+}
+addEventListener('scroll', updateMeBar, { passive: true });
+
+async function loadMe() {
+  state.me = null; state.meMissing = false;
+  if (!state.meUuid) return;
+  const me = await api.me(state.meUuid);
+  if (!me) { state.meMissing = true; return; }
+  state.me = me;
+  if (me.pos > state.top) addRows(await api.range(Math.max(1, me.pos - CONFIG.AROUND), me.pos + CONFIG.AROUND));
+  else if (!state.players.has(me.pos - 1) && me.pos > 1) addRows(await api.range(me.pos - 1, me.pos - 1));
+}
+async function goToMe() {
+  if (!state.me) return;
+  let row = rowsEl.querySelector('.row.me');
+  if (!row) { addRows(await api.range(Math.max(1, state.me.pos - CONFIG.AROUND), state.me.pos + CONFIG.AROUND)); renderList(); row = rowsEl.querySelector('.row.me'); }
+  if (!row) return;
+  // las filas alrededor de ti aparecen ya listas, sin esperar a la animación de entrada
+  rowsEl.querySelectorAll('.row').forEach(r => { if (Math.abs(r.dataset.pos - state.me.pos) <= CONFIG.AROUND + 2) { r.style.transitionDelay = '0ms'; r.classList.add('in'); countUp(r.querySelector('[data-xp]')); rowIO.unobserve(r); } });
+  row.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+  row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+}
+async function setMe(uuid) {
+  state.meUuid = uuid.toLowerCase(); store.set('elf_me', state.meUuid);
+  await loadMe(); renderPodium(); renderList(); renderMeBar(); goToMe();
+}
+
+/* ── carga / paginación ── */
+async function loadMore() {
+  const b = document.getElementById('more-btn'); b.disabled = true; b.textContent = 'Loading…';
+  try {
+    const { rows, total } = await api.page(state.top, Math.min(state.top + CONFIG.PAGE, state.total) - 1);
+    state.total = total; addRows(rows); state.top += rows.length; renderList();
+  } finally { b.disabled = false; b.textContent = 'View more'; }
+}
+async function loadTail() {
+  const b = document.getElementById('tail-btn'); b.disabled = true;
+  try { addRows(await api.range(Math.max(1, state.total - CONFIG.PAGE + 1), state.total)); state.tail = true; renderList(); rowsEl.lastElementChild?.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'end' }); }
+  finally { b.disabled = false; }
+}
+async function fillGap(a, b, el) {
+  el.disabled = true;
+  addRows(await api.range(a, b));
+  if (a === state.top + 1) state.top = Math.max(state.top, b);
+  renderList();
+}
+
+let lastSig = '';
+async function loadRanking() {
+  if (!CONFIGURED) {
+    rowsEl.innerHTML = '<div class="state">The ranking is not connected yet.<br>Positions will appear when helpers register from the game.</div>';
+    document.getElementById('meta-count').textContent = '0 helpers'; document.getElementById('meta-time').textContent = 'Offline';
+    renderMore(); return;
+  }
+  try {
+    const top = Math.max(state.top, CONFIG.FIRST_PAGE);
+    const { rows, total } = await api.page(0, top - 1);
+    const players = state.players; state.players = new Map(); state.total = total; addRows(rows); state.top = rows.length;
+    if (state.tail && total) addRows(await api.range(Math.max(1, total - CONFIG.PAGE + 1), total));
+    // conserva bloques abiertos a mano (huecos) al refrescar
+    const extra = [...players.keys()].filter(p => p > state.top && p <= total);
+    if (extra.length) addRows(await api.range(Math.min(...extra), Math.max(...extra)).then(r => r.filter(p => players.has(p.pos))));
+    await loadMe();
+    document.getElementById('meta-count').textContent = `${fmt(total)} helpers`;
+    document.getElementById('meta-time').textContent = `Updated ${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+    const sig = JSON.stringify([...state.players.values(), state.me, state.meMissing]);
+    if (sig !== lastSig) { lastSig = sig; renderPodium(); renderList(); renderMeBar(); }
+  } catch (err) {
+    console.error(err);
+    if (!lastSig) rowsEl.innerHTML = '<div class="state">Could not load the ranking.<br><button type="button" onclick="loadRanking()">Retry</button></div>';
+  }
+}
+
+/* ── buscador "¿eres tú?" ── */
+const find = document.getElementById('find'), findRes = document.getElementById('find-results');
+if (!CONFIGURED) find.closest('.finder').hidden = true;
+let ft, fseq = 0;
+find.addEventListener('input', () => {
+  clearTimeout(ft);
+  const q = find.value.replace(/[^\p{L}\p{N} ._-]/gu, '').trim();
+  if (q.length < 2) { findRes.hidden = true; return; }
+  ft = setTimeout(async () => {
+    const seq = ++fseq, res = await api.search(q).catch(() => []);
+    if (seq !== fseq) return;
+    findRes.innerHTML = res.length ? res.map(p => `<button type="button" data-uuid="${esc(p.uuid)}">${avatarHTML(p)}<span><b>${esc(p.name)}</b><small>#${fmt(p.pos)} · ${fmt(p.xp)} XP</small></span><em>That's me</em></button>`).join('')
+      : '<div class="none">No one with that name yet</div>';
+    findRes.hidden = false;
+  }, 250);
+});
+findRes.addEventListener('click', e => { const b = e.target.closest('button[data-uuid]'); if (!b) return; findRes.hidden = true; find.value = ''; setMe(b.dataset.uuid); });
+document.addEventListener('click', e => { if (!e.target.closest('.finder')) findRes.hidden = true; });
+document.getElementById('more-btn').onclick = loadMore;
+document.getElementById('tail-btn').onclick = loadTail;
+
+/* reveal + contador del podio */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('visible');
+  if (e.target.id === 'podium-wrap') e.target.querySelectorAll('[data-xp]').forEach(countUp);
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+rowsEl.innerHTML = Array.from({ length: 6 }, () => '<div class="row skeleton in"></div>').join('');
+loadRanking();
+if (CONFIGURED) setInterval(() => { if (!document.hidden) loadRanking(); }, CONFIG.REFRESH_MS);
+</script>
+</body>
+</html>
